@@ -1,0 +1,752 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Resume Screener — Lohitha Foods</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:wght@400;500&family=DM+Sans:wght@300;400;500&display=swap');
+
+  :root {
+    --bg: #0e0e0e;
+    --surface: #161616;
+    --surface2: #1f1f1f;
+    --border: #2a2a2a;
+    --accent: #e8c547;
+    --accent2: #f07b3f;
+    --fit: #3ecf6e;
+    --maybe: #e8c547;
+    --notfit: #ff5c5c;
+    --text: #f0ece4;
+    --muted: #888;
+    --radius: 10px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    min-height: 100vh;
+    padding: 0;
+  }
+
+  header {
+    padding: 28px 40px 20px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    background: var(--surface);
+  }
+
+  .logo-mark {
+    width: 40px; height: 40px;
+    background: var(--accent);
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Syne', sans-serif;
+    font-weight: 800; font-size: 18px;
+    color: #0e0e0e;
+  }
+
+  header h1 {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700; font-size: 20px;
+    letter-spacing: -0.3px;
+  }
+
+  header span {
+    margin-left: auto;
+    font-size: 12px;
+    color: var(--muted);
+    font-family: 'DM Mono', monospace;
+    background: var(--surface2);
+    padding: 5px 12px;
+    border-radius: 20px;
+    border: 1px solid var(--border);
+  }
+
+  .main {
+    display: grid;
+    grid-template-columns: 380px 1fr;
+    height: calc(100vh - 73px);
+  }
+
+  /* LEFT PANEL */
+  .left {
+    border-right: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  .panel-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--muted);
+    padding: 20px 24px 12px;
+  }
+
+  .jd-section {
+    padding: 0 24px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  textarea {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    line-height: 1.6;
+    padding: 14px;
+    resize: none;
+    width: 100%;
+    transition: border-color 0.2s;
+    height: 180px;
+  }
+
+  textarea:focus { outline: none; border-color: var(--accent); }
+  textarea::placeholder { color: var(--muted); }
+
+  .upload-section {
+    padding: 20px 24px;
+    flex: 1;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .drop-zone {
+    border: 2px dashed var(--border);
+    border-radius: var(--radius);
+    padding: 24px 16px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.2s;
+    background: transparent;
+  }
+
+  .drop-zone:hover, .drop-zone.drag-over {
+    border-color: var(--accent);
+    background: rgba(232, 197, 71, 0.04);
+  }
+
+  .drop-zone .icon { font-size: 28px; margin-bottom: 10px; }
+
+  .drop-zone p {
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.5;
+  }
+
+  .drop-zone strong { color: var(--accent); cursor: pointer; }
+
+  #fileInput { display: none; }
+
+  .file-list {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .file-item {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 10px 14px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 12px;
+    animation: slideIn 0.2s ease;
+  }
+
+  @keyframes slideIn {
+    from { opacity: 0; transform: translateY(-4px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .file-icon { font-size: 16px; flex-shrink: 0; }
+
+  .file-name {
+    flex: 1;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    color: var(--text);
+  }
+
+  .file-size { color: var(--muted); font-family: 'DM Mono', monospace; font-size: 11px; flex-shrink: 0; }
+
+  .remove-btn {
+    background: none; border: none;
+    color: var(--muted);
+    cursor: pointer;
+    font-size: 14px;
+    padding: 2px 4px;
+    border-radius: 4px;
+    transition: color 0.15s;
+  }
+  .remove-btn:hover { color: var(--notfit); }
+
+  .btn {
+    width: 100%;
+    padding: 14px;
+    background: var(--accent);
+    color: #0e0e0e;
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 14px;
+    border: none;
+    border-radius: var(--radius);
+    cursor: pointer;
+    letter-spacing: 0.3px;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+
+  .btn:hover:not(:disabled) { background: #f0d45a; transform: translateY(-1px); }
+  .btn:disabled { opacity: 0.4; cursor: not-allowed; transform: none; }
+
+  .btn-area {
+    padding: 0 24px 24px;
+    flex-shrink: 0;
+  }
+
+  /* RIGHT PANEL */
+  .right {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  .results-header {
+    padding: 20px 32px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    flex-shrink: 0;
+  }
+
+  .results-header h2 {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 18px;
+  }
+
+  .stats {
+    display: flex;
+    gap: 12px;
+    margin-left: auto;
+  }
+
+  .stat {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    font-family: 'DM Mono', monospace;
+    padding: 5px 12px;
+    border-radius: 20px;
+    border: 1px solid var(--border);
+    background: var(--surface2);
+  }
+
+  .dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  .dot-fit { background: var(--fit); }
+  .dot-maybe { background: var(--maybe); }
+  .dot-no { background: var(--notfit); }
+
+  .results-body {
+    flex: 1;
+    overflow-y: auto;
+    padding: 24px 32px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .empty-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    gap: 14px;
+    color: var(--muted);
+    text-align: center;
+  }
+
+  .empty-state .big-icon { font-size: 52px; opacity: 0.3; }
+  .empty-state p { font-size: 14px; line-height: 1.6; max-width: 300px; }
+
+  .result-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px 22px;
+    animation: slideIn 0.25s ease;
+    transition: border-color 0.2s;
+  }
+
+  .result-card:hover { border-color: #3a3a3a; }
+  .result-card.fit { border-left: 3px solid var(--fit); }
+  .result-card.maybe { border-left: 3px solid var(--maybe); }
+  .result-card.no { border-left: 3px solid var(--notfit); }
+
+  .card-top {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 12px;
+  }
+
+  .candidate-name {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 16px;
+    flex: 1;
+  }
+
+  .verdict-badge {
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 600;
+    font-family: 'DM Mono', monospace;
+    letter-spacing: 0.5px;
+    flex-shrink: 0;
+  }
+
+  .badge-fit { background: rgba(62,207,110,0.15); color: var(--fit); border: 1px solid rgba(62,207,110,0.3); }
+  .badge-maybe { background: rgba(232,197,71,0.15); color: var(--maybe); border: 1px solid rgba(232,197,71,0.3); }
+  .badge-no { background: rgba(255,92,92,0.15); color: var(--notfit); border: 1px solid rgba(255,92,92,0.3); }
+
+  .score-bar {
+    height: 4px;
+    background: var(--surface2);
+    border-radius: 2px;
+    margin-bottom: 12px;
+    overflow: hidden;
+  }
+
+  .score-fill {
+    height: 100%;
+    border-radius: 2px;
+    transition: width 0.6s ease;
+  }
+
+  .score-fill.fit { background: var(--fit); }
+  .score-fill.maybe { background: var(--maybe); }
+  .score-fill.no { background: var(--notfit); }
+
+  .card-meta {
+    font-size: 12px;
+    color: var(--muted);
+    margin-bottom: 10px;
+    font-family: 'DM Mono', monospace;
+  }
+
+  .card-reason {
+    font-size: 13px;
+    line-height: 1.65;
+    color: #c8c4bc;
+  }
+
+  .card-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 12px;
+  }
+
+  .tag {
+    font-size: 11px;
+    padding: 3px 10px;
+    border-radius: 20px;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    color: var(--muted);
+    font-family: 'DM Mono', monospace;
+  }
+
+  .tag.green { color: var(--fit); border-color: rgba(62,207,110,0.25); background: rgba(62,207,110,0.07); }
+  .tag.red { color: var(--notfit); border-color: rgba(255,92,92,0.25); background: rgba(255,92,92,0.07); }
+
+  .processing-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px 22px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    animation: pulse 1.5s infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.6; }
+  }
+
+  .spinner {
+    width: 20px; height: 20px;
+    border: 2px solid var(--border);
+    border-top-color: var(--accent);
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+    flex-shrink: 0;
+  }
+
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  .processing-text { font-size: 13px; color: var(--muted); }
+  .processing-text strong { color: var(--text); display: block; margin-bottom: 2px; font-size: 14px; }
+
+  /* scrollbar */
+  ::-webkit-scrollbar { width: 5px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+
+  .export-btn {
+    background: var(--surface2);
+    color: var(--text);
+    border: 1px solid var(--border);
+    font-size: 13px;
+    padding: 8px 16px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .export-btn:hover { border-color: var(--accent); color: var(--accent); }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo-mark">LF</div>
+  <h1>Resume Screener</h1>
+  <span id="modelBadge">claude-sonnet-4-20250514</span>
+</header>
+
+<div class="main">
+  <!-- LEFT -->
+  <div class="left">
+    <div class="panel-title">Job Description</div>
+    <div class="jd-section">
+      <textarea id="jdText" placeholder="Paste the job description here. Be as detailed as possible — role, required skills, experience, location, etc."></textarea>
+    </div>
+
+    <div class="panel-title" style="padding-top:16px">Upload Resumes</div>
+    <div class="upload-section">
+      <div class="drop-zone" id="dropZone" onclick="document.getElementById('fileInput').click()">
+        <div class="icon">📄</div>
+        <p><strong>Click to upload</strong> or drag & drop<br>PDF or Word (.docx) files</p>
+      </div>
+      <input type="file" id="fileInput" multiple accept=".pdf,.doc,.docx">
+      <div class="file-list" id="fileList"></div>
+    </div>
+
+    <div class="btn-area">
+      <button class="btn" id="screenBtn" disabled onclick="startScreening()">
+        ✦ Screen Resumes
+      </button>
+    </div>
+  </div>
+
+  <!-- RIGHT -->
+  <div class="right">
+    <div class="results-header">
+      <h2>Screening Results</h2>
+      <div class="stats">
+        <div class="stat"><span class="dot dot-fit"></span><span id="fitCount">0</span> Fit</div>
+        <div class="stat"><span class="dot dot-maybe"></span><span id="maybeCount">0</span> Maybe</div>
+        <div class="stat"><span class="dot dot-no"></span><span id="noCount">0</span> Not Fit</div>
+      </div>
+      <button class="export-btn" id="exportBtn" onclick="exportResults()" style="display:none">⬇ Export CSV</button>
+    </div>
+    <div class="results-body" id="resultsBody">
+      <div class="empty-state">
+        <div class="big-icon">🔍</div>
+        <p>Add a job description, upload resumes, and click <strong>Screen Resumes</strong> to get AI verdicts.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  let files = [];
+  let results = [];
+  let fitC = 0, maybeC = 0, noC = 0;
+
+  // Drag & drop
+  const dropZone = document.getElementById('dropZone');
+  dropZone.addEventListener('dragover', e => { e.preventDefault(); dropZone.classList.add('drag-over'); });
+  dropZone.addEventListener('dragleave', () => dropZone.classList.remove('drag-over'));
+  dropZone.addEventListener('drop', e => {
+    e.preventDefault(); dropZone.classList.remove('drag-over');
+    handleFiles([...e.dataTransfer.files]);
+  });
+
+  document.getElementById('fileInput').addEventListener('change', e => {
+    handleFiles([...e.target.files]);
+    e.target.value = '';
+  });
+
+  function handleFiles(newFiles) {
+    const valid = newFiles.filter(f =>
+      f.name.match(/\.(pdf|doc|docx)$/i)
+    );
+    files.push(...valid);
+    renderFileList();
+    checkBtn();
+  }
+
+  function renderFileList() {
+    const list = document.getElementById('fileList');
+    list.innerHTML = files.map((f, i) => `
+      <div class="file-item" id="file-${i}">
+        <span class="file-icon">${f.name.endsWith('.pdf') ? '📕' : '📘'}</span>
+        <span class="file-name">${f.name}</span>
+        <span class="file-size">${(f.size/1024).toFixed(0)}KB</span>
+        <button class="remove-btn" onclick="removeFile(${i})">✕</button>
+      </div>
+    `).join('');
+  }
+
+  function removeFile(i) {
+    files.splice(i, 1);
+    renderFileList();
+    checkBtn();
+  }
+
+  function checkBtn() {
+    const hasJD = document.getElementById('jdText').value.trim().length > 20;
+    const hasFiles = files.length > 0;
+    document.getElementById('screenBtn').disabled = !(hasJD && hasFiles);
+  }
+
+  document.getElementById('jdText').addEventListener('input', checkBtn);
+
+  async function readFileAsText(file) {
+    return new Promise((resolve) => {
+      if (file.name.endsWith('.pdf')) {
+        // For PDFs, read as base64 and tell Claude it's a PDF
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          resolve({ type: 'pdf', data: e.target.result.split(',')[1], name: file.name });
+        };
+        reader.readAsDataURL(file);
+      } else {
+        // For docx/doc, read as text
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          resolve({ type: 'text', data: e.target.result, name: file.name });
+        };
+        reader.readAsText(file);
+      }
+    });
+  }
+
+  async function startScreening() {
+    const jd = document.getElementById('jdText').value.trim();
+    const btn = document.getElementById('screenBtn');
+    btn.disabled = true;
+    btn.innerHTML = '⏳ Screening...';
+
+    fitC = 0; maybeC = 0; noC = 0;
+    results = [];
+    document.getElementById('resultsBody').innerHTML = '';
+    document.getElementById('exportBtn').style.display = 'none';
+    updateStats();
+
+    for (let i = 0; i < files.length; i++) {
+      const file = files[i];
+
+      // Show processing card
+      const procId = `proc-${i}`;
+      const procDiv = document.createElement('div');
+      procDiv.className = 'processing-card';
+      procDiv.id = procId;
+      procDiv.innerHTML = `
+        <div class="spinner"></div>
+        <div class="processing-text">
+          <strong>${file.name}</strong>
+          Analysing with AI...
+        </div>
+      `;
+      document.getElementById('resultsBody').appendChild(procDiv);
+      procDiv.scrollIntoView({ behavior: 'smooth', block: 'end' });
+
+      try {
+        const fileData = await readFileAsText(file);
+        const result = await screenResume(jd, fileData);
+        document.getElementById(procId)?.remove();
+        renderResult(result, file.name);
+        results.push({ ...result, filename: file.name });
+      } catch (err) {
+        document.getElementById(procId)?.remove();
+        renderError(file.name, err.message);
+      }
+    }
+
+    btn.disabled = false;
+    btn.innerHTML = '✦ Screen Resumes';
+    if (results.length > 0) document.getElementById('exportBtn').style.display = 'flex';
+  }
+
+  async function screenResume(jd, fileData) {
+    const systemPrompt = `You are an expert HR screening assistant. Given a job description and a resume, evaluate if the candidate is a fit.
+
+Respond ONLY with a valid JSON object — no markdown, no preamble:
+{
+  "name": "Candidate full name or 'Unknown'",
+  "verdict": "FIT" | "MAYBE" | "NOT FIT",
+  "score": 0-100,
+  "summary": "2-3 sentence explanation of your verdict",
+  "strengths": ["strength 1", "strength 2"],
+  "gaps": ["gap 1", "gap 2"]
+}`;
+
+    let messages;
+
+    if (fileData.type === 'pdf') {
+      messages = [
+        {
+          role: "user",
+          content: [
+            {
+              type: "document",
+              source: { type: "base64", media_type: "application/pdf", data: fileData.data }
+            },
+            {
+              type: "text",
+              text: `Job Description:\n${jd}\n\nPlease screen this resume against the job description and respond with the JSON object as instructed.`
+            }
+          ]
+        }
+      ];
+    } else {
+      messages = [
+        {
+          role: "user",
+          content: `Job Description:\n${jd}\n\nResume Content:\n${fileData.data.substring(0, 8000)}`
+        }
+      ];
+    }
+
+    const response = await fetch("https://api.anthropic.com/v1/messages", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        model: "claude-sonnet-4-20250514",
+        max_tokens: 1000,
+        system: systemPrompt,
+        messages
+      })
+    });
+
+    if (!response.ok) throw new Error(`API error ${response.status}`);
+    const data = await response.json();
+    const text = data.content.map(c => c.text || '').join('');
+    const clean = text.replace(/```json|```/g, '').trim();
+    return JSON.parse(clean);
+  }
+
+  function renderResult(r, filename) {
+    const verdictClass = r.verdict === 'FIT' ? 'fit' : r.verdict === 'MAYBE' ? 'maybe' : 'no';
+    const badgeClass = r.verdict === 'FIT' ? 'badge-fit' : r.verdict === 'MAYBE' ? 'badge-maybe' : 'badge-no';
+    const score = Math.min(100, Math.max(0, r.score || 0));
+
+    if (r.verdict === 'FIT') fitC++;
+    else if (r.verdict === 'MAYBE') maybeC++;
+    else noC++;
+    updateStats();
+
+    const strengths = (r.strengths || []).map(s => `<span class="tag green">✓ ${s}</span>`).join('');
+    const gaps = (r.gaps || []).map(g => `<span class="tag red">✗ ${g}</span>`).join('');
+
+    const card = document.createElement('div');
+    card.className = `result-card ${verdictClass}`;
+    card.innerHTML = `
+      <div class="card-top">
+        <div class="candidate-name">${r.name || 'Unknown Candidate'}</div>
+        <div class="verdict-badge ${badgeClass}">${r.verdict}</div>
+      </div>
+      <div class="score-bar"><div class="score-fill ${verdictClass}" style="width:${score}%"></div></div>
+      <div class="card-meta">📄 ${filename} &nbsp;·&nbsp; Match score: ${score}/100</div>
+      <div class="card-reason">${r.summary || ''}</div>
+      <div class="card-tags">${strengths}${gaps}</div>
+    `;
+    document.getElementById('resultsBody').appendChild(card);
+    card.scrollIntoView({ behavior: 'smooth', block: 'end' });
+  }
+
+  function renderError(filename, msg) {
+    const card = document.createElement('div');
+    card.className = 'result-card no';
+    card.innerHTML = `
+      <div class="card-top">
+        <div class="candidate-name">Error: ${filename}</div>
+        <div class="verdict-badge badge-no">ERROR</div>
+      </div>
+      <div class="card-reason" style="color:var(--notfit)">${msg}</div>
+    `;
+    document.getElementById('resultsBody').appendChild(card);
+  }
+
+  function updateStats() {
+    document.getElementById('fitCount').textContent = fitC;
+    document.getElementById('maybeCount').textContent = maybeC;
+    document.getElementById('noCount').textContent = noC;
+  }
+
+  function exportResults() {
+    if (!results.length) return;
+    const rows = [['Filename', 'Name', 'Verdict', 'Score', 'Summary', 'Strengths', 'Gaps']];
+    results.forEach(r => {
+      rows.push([
+        r.filename || '',
+        r.name || '',
+        r.verdict || '',
+        r.score || '',
+        (r.summary || '').replace(/,/g, ';'),
+        (r.strengths || []).join(' | '),
+        (r.gaps || []).join(' | ')
+      ]);
+    });
+    const csv = rows.map(r => r.map(c => `"${c}"`).join(',')).join('\n');
+    const blob = new Blob([csv], { type: 'text/csv' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a'); a.href = url;
+    a.download = 'resume_screening_results.csv';
+    a.click(); URL.revokeObjectURL(url);
+  }
+</script>
+</body>
+</html>
